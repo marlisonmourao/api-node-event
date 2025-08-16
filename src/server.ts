@@ -2,7 +2,7 @@ import fastify from 'fastify'
 
 
 import fastifySwagger from '@fastify/swagger'
-import fastifySwaggerUi from '@fastify/swagger-ui'
+import scalarAPIReference from '@scalar/fastify-api-reference'
 
 import {
   jsonSchemaTransform,
@@ -28,7 +28,8 @@ const server = fastify({
   }
 }).withTypeProvider<ZodTypeProvider>()
 
-server.register(fastifySwagger, {
+if(process.env.NODE_ENV === 'development') {
+  server.register(fastifySwagger, {
   openapi: {
     info: {
       title: 'Desafio Node.js',
@@ -38,9 +39,13 @@ server.register(fastifySwagger, {
   transform: jsonSchemaTransform
 }) 
 
-server.register(fastifySwaggerUi, {
-  routePrefix: '/docs'
+  server.register(scalarAPIReference, {
+    routePrefix: '/docs',
+    configuration: {
+    theme: 'kepler'
+   }
 })
+}
 
 server.setSerializerCompiler(serializerCompiler)
 server.setValidatorCompiler(validatorCompiler)
