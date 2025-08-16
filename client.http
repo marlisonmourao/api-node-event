@@ -1,4 +1,4 @@
-GET http://localhost:3000/courses
+GET http://localhost:3000/courses?page=2
 
 ###
 
@@ -10,6 +10,5 @@ POST http://localhost:3000/courses
 Content-Type: application/json
 
 {
-  "title": "Curso Typescript",
-  "description": "Curso Completo de Typescript: Do Zero ao Avançado\nTransforme-se em um Desenvolvedor Typescript Profissional\nDomine a linguagem de programação mais popular do mundo e abra as portas para uma carreira de sucesso no desenvolvimento web. Este curso abrangente foi criado para levar você desde os conceitos básicos até técnicas avançadas de Typescript."
+  "title": "Curso de Banco de dados"
 }
