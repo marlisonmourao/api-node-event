@@ -5,28 +5,28 @@ import { courses } from '../database/schema'
 
 export const createCourseRoute: FastifyPluginAsyncZod = async (server) => {
 
-server.post('/courses', {
-  schema: {
-    tags: ['courses'],
-    summary: 'Create a new course',
-    body: z.object({
-      title: z.string( {error: 'Title is required'}),
-      description: z.string().optional()
-    }),
-    response: {
-      201: z.object({
-        courseId: z.string()
-      })
+  server.post('/courses', {
+    schema: {
+      tags: ['courses'],
+      summary: 'Create a new course',
+      body: z.object({
+        title: z.string({ error: 'Title is required' }),
+        description: z.string().optional()
+      }),
+      response: {
+        201: z.object({
+          courseId: z.string()
+        })
+      }
     }
-  }
-}, async (request, reply) => {
-  const { title, description } = request.body
+  }, async (request, reply) => {
+    const { title, description } = request.body
 
-  const result = await db
-  .insert(courses)
-  .values({ title, description })
-  .returning()
+    const result = await db
+      .insert(courses)
+      .values({ title, description })
+      .returning()
 
-  return reply.send({ courseId: result[0].id })
-})
+    return reply.status(201).send({ courseId: result[0].id })
+  })
 }
