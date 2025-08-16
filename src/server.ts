@@ -1,0 +1,55 @@
+import fastify from 'fastify'
+
+
+import fastifySwagger from '@fastify/swagger'
+import fastifySwaggerUi from '@fastify/swagger-ui'
+
+import {
+  jsonSchemaTransform,
+  serializerCompiler,
+  validatorCompiler,
+  type ZodTypeProvider
+} from 'fastify-type-provider-zod'
+import { createCourseRoute } from './routes/create-course'
+import { getCourseByIdRoute } from './routes/get-course-by-id'
+import { getCoursesRoute } from './routes/get-courses'
+
+
+const server = fastify({
+  logger: {
+
+    transport: {
+      target: 'pino-pretty',
+      options: {
+        translateTime: 'HH:MM:ss Z',
+        ignore: 'pid,hostname',
+      },
+    },
+  }
+}).withTypeProvider<ZodTypeProvider>()
+
+server.register(fastifySwagger, {
+  openapi: {
+    info: {
+      title: 'Desafio Node.js',
+      version: '1.0.0'
+    }
+  },
+  transform: jsonSchemaTransform
+}) 
+
+server.register(fastifySwaggerUi, {
+  routePrefix: '/docs'
+})
+
+server.setSerializerCompiler(serializerCompiler)
+server.setValidatorCompiler(validatorCompiler)
+
+
+server.register(createCourseRoute)
+server.register(getCourseByIdRoute)
+server.register(getCoursesRoute)
+
+server.listen({ port: 3000 }, (err, address) => {
+  console.log(`Server is running on ${address}`)
+})
