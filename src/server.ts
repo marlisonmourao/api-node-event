@@ -1,6 +1,5 @@
 import fastify from 'fastify'
 
-
 import fastifySwagger from '@fastify/swagger'
 import scalarAPIReference from '@scalar/fastify-api-reference'
 
