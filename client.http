@@ -12,3 +12,13 @@ Content-Type: application/json
 {
   "title": "Curso de Banco de dados"
 }
+
+###
+
+POST http://localhost:3000/sessions
+Content-Type: application/json
+
+{
+  "email": "Nataniel99@yahoo.com",
+  "password": "123456"
+}
