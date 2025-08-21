@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc --project tsconfig.json",
     "dev": "tsx watch --env-file .env src/server.ts",
     "start": "node dist/server.js",
     "db:generate": "drizzle-kit generate",
