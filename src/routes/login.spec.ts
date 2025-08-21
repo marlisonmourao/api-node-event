@@ -18,5 +18,5 @@ test('should login', async () => {
     })
 
   expect(response.status).toBe(200)
-  expect(response.body).toEqual({ message: 'ok' })
+  expect(response.body).toEqual({ token: expect.any(String) })
 }) 

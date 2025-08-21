@@ -4,11 +4,17 @@ import z from "zod"
 import { db } from "../database/client"
 import { courses } from "../database/schema"
 import { enrollments } from "../database/schema/enrollments"
+import { checkRequestJWT } from "../hooks/check-request-jwt"
+import { checkUserRole } from "../hooks/check-role"
 
 export const getCoursesRoute: FastifyPluginAsyncZod = async (server) => {
   server.get(
     "/courses",
     {
+      preHandler: [
+        checkRequestJWT,
+        checkUserRole('manager')
+      ],
       schema: {
         tags: ["courses"],
         summary: "Get all courses",

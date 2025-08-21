@@ -4,9 +4,14 @@ import { expect, test } from 'vitest'
 import { randomUUID } from 'node:crypto'
 import { server } from '../app'
 import { makeCourse } from '../test/factores/make-course'
+import { makeAuthenticateUser } from '../test/factores/make-user'
 
 test('get course by id', async () => {
   await server.ready()
+
+  const { token, user } = await makeAuthenticateUser('manager')
+
+  console.log(user)
 
   const titleId = randomUUID()
 
@@ -14,7 +19,7 @@ test('get course by id', async () => {
 
   const response = await request(server.server)
     .get(`/courses?search=${titleId}`)
-    .set('Content-Type', 'application/json')
+    .set('Authorization', token)
 
   expect(response.status).toBe(200)
   expect(response.body).toEqual({

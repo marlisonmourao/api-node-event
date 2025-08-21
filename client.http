@@ -1,5 +1,5 @@
 GET http://localhost:3000/courses?page=1
-
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzZDliNTlhYi0xODgyLTRkYWQtYWFjOC1kZDRiOTU3MmI2NjAiLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc1NTczOTAyNH0.7LPBdvyv4d86-XrAw1gq08KZqxUf3ErgDle40koQEaE
 ###
 
 GET  http://localhost:3000/courses/1ba3c73a-8861-4e81-9057-2184c5302b6c
@@ -9,7 +9,7 @@ Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzZDliNTlhYi0xODgy
 
 POST http://localhost:3000/courses
 Content-Type: application/json
-Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzZDliNTlhYi0xODgyLTRkYWQtYWFjOC1kZDRiOTU3MmI2NjAiLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc1NTczNTI2M30.rnkZfcwPvPxIB1JapRjoIL5_Sbem31-6wAynnLBPD_s
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzZDliNTlhYi0xODgyLTRkYWQtYWFjOC1kZDRiOTU3MmI2NjAiLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc1NTczODYwMX0.Q_gTDW1DYJnbYVCEzNfrLopW3ZNR1y3XFGVO_hlg2Wc
 
 {
   "title": "Curso de Banco de dados"
