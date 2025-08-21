@@ -6,6 +6,8 @@ import { users } from '../database/schema'
 
 import { verify } from 'argon2'
 
+import jwt from 'jsonwebtoken'
+
 export const loginRoute: FastifyPluginAsyncZod = async (server) => {
 
   server.post('/sessions', {
@@ -16,11 +18,10 @@ export const loginRoute: FastifyPluginAsyncZod = async (server) => {
         email: z.string({ error: 'Email is required' }),
         password: z.string({ error: 'Password is required' })
       }),
-      // response: {
-      //   201: z.object({
-      //     courseId: z.string()
-      //   })
-      // }
+      response: {
+        200: z.object({ token: z.string() }),
+        401: z.object({ message: z.string() })
+      }
     }
   }, async (request, reply) => {
     const { email, password } = request.body
@@ -42,6 +43,18 @@ export const loginRoute: FastifyPluginAsyncZod = async (server) => {
       return reply.status(401).send({ message: 'Invalid credentials' })
     }
 
-    return reply.status(200).send({ message: 'ok' })
+    if (!process.env.JWT_SECRET) {
+      throw new Error('JWT_SECRET is not set')
+    }
+
+    const token = jwt.sign({
+      sub: user.id,
+      role: user.role
+    },
+
+      process.env.JWT_SECRET
+    )
+
+    return reply.status(200).send({ token })
   })
 }
